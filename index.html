@@ -2,146 +2,74 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>Tool Kit — Image & PDF Tools Suite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToolKit Pro — Fast, Private Image & PDF Tools</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <style>
+        /* ─────────── Design Tokens (Eye-Friendly Light Theme) ─────────── */
+        :root {
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-subtle: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            
+            /* Calm Indigo Accent */
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: #eef2ff;
+            --success: #059669;
+            --success-soft: #ecfdf5;
+            
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 24px;
+            --nav-height: 70px;
+            --transition: 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
         /* ─────────── Reset & Base ─────────── */
-        *,
-        *::before,
-        *::after {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --bg: #f0f4fe;
-            --surface: #ffffff;
-            --surface-glass: rgba(255, 255, 255, 0.72);
-            --text-primary: #0a1628;
-            --text-secondary: #334155;
-            --text-muted: #94a3b8;
-            --border-light: #e8edf5;
-            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.04);
-            --shadow-md: 0 8px 40px rgba(0, 0, 0, 0.07);
-            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.10);
-            --shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.12);
-            --radius: 24px;
-            --radius-sm: 14px;
-            --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            --gradient-primary: linear-gradient(135deg, #2563eb, #7c3aed);
-            --gradient-secondary: linear-gradient(135deg, #0ea5e9, #8b5cf6);
-            --gradient-glow: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(124, 58, 237, 0.15));
-            --nav-height: 72px;
-            --container-padding: 24px;
-        }
-
         html {
             scroll-behavior: smooth;
-            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             font-family: var(--font);
-            background: var(--bg);
+            background-color: var(--bg);
             color: var(--text-primary);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; cursor: pointer; }
 
         .container {
-            max-width: 1200px;
+            max-width: 1160px;
             margin: 0 auto;
-            padding: 0 var(--container-padding);
-        }
-
-        /* ─────────── Scrollbar ─────────── */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
-        /* ─────────── Utilities ─────────── */
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(37, 99, 235, 0.10);
-            color: #2563eb;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 5px 18px 5px 14px;
-            border-radius: 40px;
-            letter-spacing: 0.3px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(37, 99, 235, 0.10);
-            white-space: nowrap;
-        }
-
-        .section-label i {
-            font-size: 13px;
-        }
-
-        .section-title {
-            font-size: clamp(28px, 4.2vw, 48px);
-            font-weight: 700;
-            line-height: 1.12;
-            letter-spacing: -0.03em;
-            margin-bottom: 14px;
-        }
-
-        .section-title .gradient-text {
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .section-desc {
-            font-size: clamp(15px, 1.2vw, 18px);
-            color: var(--text-secondary);
-            max-width: 600px;
-            line-height: 1.7;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mx-auto {
-            margin-left: auto;
-            margin-right: auto;
+            padding: 0 24px;
         }
 
         /* ─────────── Buttons ─────────── */
@@ -149,89 +77,57 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 14px 34px;
-            border-radius: 60px;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
             font-weight: 600;
-            font-size: 16px;
-            border: none;
-            cursor: pointer;
+            border: 1px solid transparent;
             transition: var(--transition);
-            font-family: var(--font);
-            position: relative;
-            overflow: hidden;
-            min-height: 54px;
-            touch-action: manipulation;
-            user-select: none;
+            white-space: nowrap;
         }
 
         .btn-primary {
-            background: var(--gradient-primary);
-            color: #fff;
-            box-shadow: 0 4px 24px rgba(37, 99, 235, 0.35);
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.25);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 8px 40px rgba(37, 99, 235, 0.45);
-        }
-
-        .btn-primary:active {
-            transform: translateY(0) scale(0.98);
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.30);
         }
 
         .btn-secondary {
             background: var(--surface);
             color: var(--text-primary);
-            border: 1.5px solid var(--border-light);
-            box-shadow: var(--shadow-sm);
+            border-color: var(--border);
+            box-shadow: var(--shadow-xs);
         }
 
         .btn-secondary:hover {
-            border-color: #94a3b8;
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
+            border-color: var(--border-hover);
+            background: var(--surface-subtle);
         }
 
-        .btn-secondary:active {
-            transform: translateY(0);
+        .btn-lg {
+            padding: 14px 30px;
+            font-size: 16px;
         }
 
-        .btn-glow {
-            animation: glowPulse 3s ease-in-out infinite;
-        }
-
-        @keyframes glowPulse {
-            0%,
-            100% {
-                box-shadow: 0 4px 24px rgba(37, 99, 235, 0.35);
-            }
-            50% {
-                box-shadow: 0 8px 48px rgba(37, 99, 235, 0.55), 0 0 80px rgba(37, 99, 235, 0.08);
-            }
-        }
-
-        /* ─────────── Header / Nav ─────────── */
+        /* ─────────── Navbar ─────────── */
         .navbar {
-            position: fixed;
+            position: sticky;
             top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 12px 0;
-            transition: var(--transition);
-            background: transparent;
+            z-index: 100;
             height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-        }
-
-        .navbar.scrolled {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 1px 24px rgba(0, 0, 0, 0.06);
-            padding: 8px 0;
         }
 
         .navbar .container {
@@ -245,2266 +141,1195 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: 700;
-            font-size: clamp(18px, 1.4vw, 22px);
-            letter-spacing: -0.5px;
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: -0.02em;
             color: var(--text-primary);
-            flex-shrink: 0;
         }
 
         .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--gradient-primary);
-            border-radius: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
-            font-size: 18px;
-            box-shadow: 0 2px 16px rgba(37, 99, 235, 0.30);
-            transition: var(--transition);
-            flex-shrink: 0;
-        }
-
-        .logo:hover .logo-icon {
-            transform: rotate(-6deg) scale(1.05);
-        }
-
-        .logo span {
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Mobile overlay */
-        .nav-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.30);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 999;
-        }
-
-        .nav-overlay.active {
-            opacity: 1;
-            visibility: visible;
+            font-size: 16px;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 28px;
             list-style: none;
         }
 
         .nav-links a {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--text-secondary);
             transition: var(--transition);
-            position: relative;
-            padding: 4px 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-primary);
-            transition: var(--transition);
-            border-radius: 4px;
         }
 
         .nav-links a:hover {
-            color: var(--text-primary);
+            color: var(--primary);
         }
 
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-cta {
-            padding: 10px 26px !important;
-            font-size: 14px !important;
-            background: var(--gradient-primary) !important;
-            color: #fff !important;
-            border-radius: 40px !important;
-            font-weight: 600 !important;
-            box-shadow: 0 2px 16px rgba(37, 99, 235, 0.25);
-            min-height: 44px !important;
-        }
-
-        .nav-cta::after {
-            display: none !important;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-2px) !important;
-            box-shadow: 0 6px 28px rgba(37, 99, 235, 0.40) !important;
-        }
-
-        .nav-cta:active {
-            transform: translateY(0) !important;
-        }
-
-        /* Mobile menu toggle */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 6px;
-            z-index: 1001;
-            touch-action: manipulation;
-            border-radius: 8px;
-            transition: var(--transition);
-        }
-
-        .menu-toggle:hover {
-            background: rgba(0, 0, 0, 0.04);
-        }
-
-        .menu-toggle span {
-            display: block;
-            width: 26px;
-            height: 2.5px;
-            background: var(--text-primary);
-            border-radius: 4px;
-            transition: var(--transition);
-            transform-origin: center;
-        }
-
-        .menu-toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-
-        .menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-            transform: scaleX(0);
-        }
-
-        .menu-toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(5px, -5px);
-        }
-
-        /* ─────────── Hero ─────────── */
-        .hero {
-            padding: calc(var(--nav-height) + 40px) 0 60px;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, #eef4ff 0%, #f6f9fc 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -30%;
-            width: 80%;
-            height: 120%;
-            background: radial-gradient(ellipse, rgba(37, 99, 235, 0.07) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -40%;
-            left: -20%;
-            width: 60%;
-            height: 100%;
-            background: radial-gradient(ellipse, rgba(124, 58, 237, 0.05) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            pointer-events: none;
-            opacity: 0.3;
-        }
-
-        .orb-1 {
-            width: 400px;
-            height: 400px;
-            background: #2563eb;
-            top: -100px;
-            right: -100px;
-            animation: orbFloat 12s ease-in-out infinite;
-        }
-
-        .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: #7c3aed;
-            bottom: -80px;
-            left: -80px;
-            animation: orbFloat 15s ease-in-out infinite reverse;
-        }
-
-        .orb-3 {
-            width: 200px;
-            height: 200px;
-            background: #0ea5e9;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation: orbFloat 10s ease-in-out infinite;
-            opacity: 0.15;
-        }
-
-        @keyframes orbFloat {
-            0%,
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
-            33% {
-                transform: translate(30px, -40px) scale(1.1);
-            }
-            66% {
-                transform: translate(-20px, 30px) scale(0.9);
-            }
-        }
-
-        .hero .container {
-            position: relative;
-            z-index: 2;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .hero-content .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(37, 99, 235, 0.08);
-            color: #2563eb;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 6px 18px 6px 14px;
-            border-radius: 40px;
-            margin-bottom: 22px;
-            border: 1px solid rgba(37, 99, 235, 0.10);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            white-space: nowrap;
-            flex-wrap: wrap;
-        }
-
-        .hero-content .badge i {
-            font-size: 12px;
-        }
-
-        .hero-content h1 {
-            font-size: clamp(32px, 5.4vw, 64px);
-            font-weight: 800;
-            line-height: 1.06;
-            letter-spacing: -0.04em;
-            margin-bottom: 20px;
-        }
-
-        .hero-content h1 .highlight {
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            position: relative;
-        }
-
-        .hero-content h1 .highlight::after {
-            content: '';
-            position: absolute;
-            bottom: 2px;
-            left: 0;
-            right: 0;
-            height: 6px;
-            background: var(--gradient-primary);
-            opacity: 0.15;
-            border-radius: 4px;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-content p {
-            font-size: clamp(16px, 1.2vw, 19px);
-            color: var(--text-secondary);
-            max-width: 480px;
-            line-height: 1.7;
-            margin-bottom: 34px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 44px;
-            margin-top: 44px;
-            padding-top: 34px;
-            border-top: 1.5px solid var(--border-light);
-            flex-wrap: wrap;
-        }
-
-        .hero-stats .stat h3 {
-            font-size: clamp(24px, 2vw, 30px);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-stats .stat h3 .accent {
-            color: #2563eb;
-        }
-
-        .hero-stats .stat p {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: 500;
-            margin: 0;
-        }
-
-        /* Hero visual */
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            width: 100%;
-            max-width: 480px;
-            position: relative;
-        }
-
-        .hero-grid .grid-item {
-            background: var(--surface-glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: var(--radius-sm);
-            padding: 26px 20px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid rgba(255, 255, 255, 0.60);
-            transition: var(--transition);
-            text-align: center;
-            display: block;
-            color: inherit;
-            text-decoration: none;
-            position: relative;
-            overflow: hidden;
-            touch-action: manipulation;
-        }
-
-        .hero-grid .grid-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--gradient-primary);
-            opacity: 0;
-            transition: var(--transition);
-            border-radius: var(--radius-sm);
-        }
-
-        .hero-grid .grid-item:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: var(--shadow-xl);
-            border-color: rgba(37, 99, 235, 0.20);
-        }
-
-        .hero-grid .grid-item:active {
-            transform: translateY(-4px) scale(0.98);
-        }
-
-        .hero-grid .grid-item:hover::before {
-            opacity: 0.04;
-        }
-
-        .hero-grid .grid-item .icon {
-            font-size: 34px;
-            margin-bottom: 8px;
-            display: block;
-            position: relative;
-            z-index: 1;
-            line-height: 1;
-        }
-
-        .hero-grid .grid-item .label {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-grid .grid-item .tool-tag {
-            display: inline-block;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 2px 12px;
-            border-radius: 20px;
-            background: var(--gradient-primary);
-            color: #fff;
-            margin-top: 6px;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
-        }
-
-        .hero-grid .grid-item:nth-child(1) {
-            transform: translateY(-10px);
-        }
-        .hero-grid .grid-item:nth-child(4) {
-            transform: translateY(-10px);
-        }
-        .hero-grid .grid-item:nth-child(1):hover {
-            transform: translateY(-16px) scale(1.02);
-        }
-        .hero-grid .grid-item:nth-child(4):hover {
-            transform: translateY(-16px) scale(1.02);
-        }
-
-        .floating-badge {
-            position: absolute;
-            background: var(--surface-glass);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 18px;
-            padding: 14px 22px;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(255, 255, 255, 0.70);
+        .nav-actions {
             display: flex;
             align-items: center;
             gap: 12px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+
+        /* ─────────── Hero Section ─────────── */
+        .hero {
+            padding: 80px 0 70px;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 58px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.12;
+            max-width: 780px;
+            margin: 0 auto 20px;
+            color: var(--text-primary);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: clamp(16px, 1.5vw, 19px);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.65;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .hero-note {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .hero-note span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-note i {
+            color: var(--success);
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 860px;
+            margin: 56px auto 0;
+            padding: 28px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-item h3 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 2px 0 0;
+        }
+
+        /* ─────────── Section Header ─────────── */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 44px;
+        }
+
+        .section-kicker {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: clamp(26px, 3.2vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* ─────────── Tools Explorer ─────────── */
+        .tools-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            background: var(--surface-subtle);
+            padding: 5px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .filter-tab {
+            padding: 8px 18px;
+            border-radius: 7px;
+            border: none;
+            background: transparent;
             font-size: 14px;
             font-weight: 600;
-            animation: float 5s ease-in-out infinite;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .filter-tab.active {
+            background: var(--surface);
             color: var(--text-primary);
-            white-space: nowrap;
+            box-shadow: var(--shadow-xs);
         }
 
-        .floating-badge i {
-            font-size: 20px;
-            color: #2563eb;
-        }
-
-        .floating-badge.top-right {
-            top: -14px;
-            right: -14px;
-            animation-delay: 0.5s;
-        }
-
-        .floating-badge.bottom-left {
-            bottom: -14px;
-            left: -14px;
-            animation-delay: 1.8s;
-        }
-
-        @keyframes float {
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-12px);
-            }
-        }
-
-        /* ─────────── Tools Section ─────────── */
-        .tools-section {
-            padding: 70px 0 90px;
+        .search-box {
             position: relative;
+            width: 100%;
+            max-width: 300px;
         }
 
-        .tools-section::before {
-            content: '';
+        .search-box i {
             position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
         }
 
-        .tools-header {
-            margin-bottom: 48px;
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 14px;
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
         }
 
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 20px;
         }
 
         .tool-card {
             background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 34px 28px 28px;
-            border: 1px solid var(--border-light);
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
+            padding: 24px;
             display: flex;
             flex-direction: column;
-            color: inherit;
-            text-decoration: none;
-            touch-action: manipulation;
-            min-height: 260px;
-        }
-
-        .tool-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--gradient-primary);
-            opacity: 0;
             transition: var(--transition);
-        }
-
-        .tool-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--gradient-glow);
-            opacity: 0;
-            transition: var(--transition);
-            border-radius: var(--radius);
-            pointer-events: none;
+            position: relative;
         }
 
         .tool-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-xl);
-            border-color: rgba(37, 99, 235, 0.15);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
         }
 
-        .tool-card:active {
-            transform: translateY(-4px) scale(0.98);
+        .tool-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
         }
 
-        .tool-card:hover::before {
-            opacity: 1;
-        }
-
-        .tool-card:hover::after {
-            opacity: 1;
-        }
-
-        .tool-card .card-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 18px;
+        .tool-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
-            margin-bottom: 18px;
-            background: #eef2ff;
-            color: #2563eb;
-            transition: var(--transition);
-            position: relative;
-            z-index: 1;
-            flex-shrink: 0;
+            font-size: 20px;
         }
 
-        .tool-card:hover .card-icon {
-            background: var(--gradient-primary);
-            color: #fff;
-            transform: scale(1.05) rotate(-4deg);
-            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.30);
+        .icon-indigo { background: #eef2ff; color: #4f46e5; }
+        .icon-emerald { background: #ecfdf5; color: #059669; }
+        .icon-amber { background: #fffbeb; color: #d97706; }
+        .icon-rose { background: #fff1f2; color: #e11d48; }
+        .icon-sky { background: #f0f9ff; color: #0284c7; }
+        .icon-violet { background: #f5f3ff; color: #7c3aed; }
+
+        .tool-badge {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 99px;
+            background: var(--surface-subtle);
+            color: var(--text-muted);
         }
 
-        .tool-card .card-icon.orange {
-            background: #fef3e8;
-            color: #ea580c;
-        }
-        .tool-card:hover .card-icon.orange {
-            background: linear-gradient(135deg, #ea580c, #f97316);
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(234, 88, 12, 0.30);
-        }
-
-        .tool-card .card-icon.green {
-            background: #ecfdf5;
-            color: #059669;
-        }
-        .tool-card:hover .card-icon.green {
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(5, 150, 105, 0.30);
-        }
-
-        .tool-card .card-icon.purple {
-            background: #f5f3ff;
-            color: #7c3aed;
-        }
-        .tool-card:hover .card-icon.purple {
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.30);
-        }
-
-        .tool-card .card-icon.teal {
-            background: #ecfdf5;
-            color: #0d9488;
-        }
-        .tool-card:hover .card-icon.teal {
-            background: linear-gradient(135deg, #0d9488, #14b8a6);
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(13, 148, 136, 0.30);
+        .tool-badge.pro {
+            background: #fef3c7;
+            color: #b45309;
         }
 
         .tool-card h3 {
-            font-size: 20px;
+            font-size: 17px;
             font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.3px;
-            position: relative;
-            z-index: 1;
+            margin-bottom: 6px;
+            color: var(--text-primary);
         }
 
         .tool-card p {
-            font-size: 15px;
+            font-size: 14px;
             color: var(--text-secondary);
-            line-height: 1.6;
+            line-height: 1.55;
             margin-bottom: 18px;
             flex: 1;
-            position: relative;
-            z-index: 1;
         }
 
-        .tool-card .card-footer {
-            display: flex;
+        .tool-link {
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            margin-top: auto;
-            padding-top: 16px;
-            border-top: 1px solid var(--border-light);
-            position: relative;
-            z-index: 1;
-        }
-
-        .tool-card .card-footer .tag {
-            font-size: 12px;
+            gap: 6px;
+            font-size: 13px;
             font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            color: var(--primary);
         }
 
-        .tool-card .card-footer .arrow {
-            font-size: 18px;
-            color: #2563eb;
+        .tool-card:hover .tool-link i {
+            transform: translateX(4px);
+        }
+
+        .tool-link i {
             transition: var(--transition);
         }
 
-        .tool-card:hover .card-footer .arrow {
-            transform: translateX(8px);
-        }
-
-        .tool-card .coming-badge {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            padding: 4px 14px;
-            border-radius: 30px;
-            background: #f1f5f9;
-            color: #64748b;
-            z-index: 2;
-        }
-
-        .tool-card .coming-badge.coming-soon {
-            background: #fef3c7;
-            color: #d97706;
-        }
-
-        /* ─────────── Features / Why Us ─────────── */
+        /* ─────────── Features Section ─────────── */
         .features-section {
-            padding: 50px 0 70px;
             background: var(--surface);
-            border-top: 1px solid var(--border-light);
-            border-bottom: 1px solid var(--border-light);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 36px;
-            margin-top: 44px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
         }
 
-        .feature-item {
-            text-align: center;
-            padding: 24px 16px;
-            border-radius: var(--radius-sm);
-            transition: var(--transition);
+        .feature-card {
+            padding: 28px;
+            border-radius: var(--radius);
             background: var(--bg);
-            border: 1px solid transparent;
+            border: 1px solid var(--border);
         }
 
-        .feature-item:hover {
-            border-color: var(--border-light);
-            background: var(--surface);
-            box-shadow: var(--shadow-sm);
-            transform: translateY(-4px);
-        }
-
-        .feature-item .fi-icon {
-            font-size: 38px;
-            margin-bottom: 14px;
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #2563eb;
-            background: rgba(37, 99, 235, 0.08);
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            margin-left: auto;
-            margin-right: auto;
-            transition: var(--transition);
+            font-size: 18px;
+            margin-bottom: 16px;
         }
 
-        .feature-item:hover .fi-icon {
-            background: var(--gradient-primary);
-            color: #fff;
-            transform: scale(1.05) rotate(-4deg);
-        }
-
-        .feature-item h4 {
+        .feature-card h3 {
             font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 4px;
+            font-weight: 700;
+            margin-bottom: 8px;
         }
 
-        .feature-item p {
+        .feature-card p {
             font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ─────────── Pricing Section ─────────── */
+        .billing-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 14px;
+            font-weight: 600;
             color: var(--text-secondary);
         }
 
-        /* ─────────── CTA Banner ─────────── */
-        .cta-banner {
-            padding: 50px 0 70px;
-        }
-
-        .cta-box {
-            background: linear-gradient(135deg, #0a1628, #1a2a4a);
-            border-radius: var(--radius);
-            padding: 50px 44px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 30px;
-            color: #fff;
+        .switch {
             position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow-xl);
+            width: 44px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 99px;
+            cursor: pointer;
+            transition: var(--transition);
         }
 
-        .cta-box::before {
+        .switch::after {
             content: '';
             position: absolute;
-            top: -40%;
-            right: -10%;
-            width: 50%;
-            height: 150%;
-            background: radial-gradient(ellipse, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
-            pointer-events: none;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            transition: var(--transition);
         }
 
-        .cta-box::after {
-            content: '';
-            position: absolute;
-            bottom: -30%;
-            left: -10%;
-            width: 40%;
-            height: 120%;
-            background: radial-gradient(ellipse, rgba(124, 58, 237, 0.10) 0%, transparent 70%);
-            pointer-events: none;
+        .switch.annual::after {
+            left: 23px;
         }
 
-        .cta-box .cta-text {
-            position: relative;
-            z-index: 2;
-        }
-
-        .cta-box .cta-text h2 {
-            font-size: clamp(24px, 2.6vw, 34px);
+        .save-pill {
+            font-size: 11px;
             font-weight: 700;
-            letter-spacing: -0.03em;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: var(--success-soft);
+            color: var(--success);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: var(--primary);
+            box-shadow: 0 12px 36px rgba(79, 70, 229, 0.12);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 4px 14px;
+            border-radius: 99px;
+        }
+
+        .price-card h3 {
+            font-size: 20px;
+            font-weight: 700;
             margin-bottom: 6px;
         }
 
-        .cta-box .cta-text p {
-            font-size: clamp(15px, 1.1vw, 17px);
-            opacity: 0.75;
-            max-width: 440px;
+        .price-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
         }
 
-        .cta-box .btn {
-            position: relative;
-            z-index: 2;
-            flex-shrink: 0;
-            background: #fff;
-            color: #0a1628;
-            padding: 16px 42px;
-            font-size: 17px;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.20);
-            min-height: 58px;
+        .price-amount {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 6px;
         }
 
-        .cta-box .btn:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 8px 48px rgba(0, 0, 0, 0.30);
+        .price-amount span {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-muted);
         }
 
-        .cta-box .btn:active {
-            transform: translateY(0) scale(0.98);
+        .price-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            min-height: 18px;
         }
 
-        .cta-box .btn i {
-            color: #2563eb;
+        .price-features {
+            list-style: none;
+            margin-bottom: 28px;
+            flex: 1;
+        }
+
+        .price-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .price-features li i {
+            color: var(--success);
+            margin-top: 4px;
+            font-size: 13px;
+        }
+
+        /* ─────────── FAQ Section ─────────── */
+        .faq-list {
+            max-width: 740px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 22px;
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .faq-question i {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer p {
+            padding: 0 22px 18px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ─────────── Bottom CTA ─────────── */
+        .cta-box {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 56px 40px;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(26px, 3.2vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            font-size: 16px;
+            color: #cbd5e1;
+            max-width: 520px;
+            margin: 0 auto 28px;
+        }
+
+        .cta-box .btn-light {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .cta-box .btn-light:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
         }
 
         /* ─────────── Footer ─────────── */
         .footer {
-            padding: 34px 0 28px;
-            border-top: 1px solid var(--border-light);
             background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 48px 0 28px;
         }
 
-        .footer .container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 36px;
+            margin-bottom: 36px;
         }
 
-        .footer .copy {
+        .footer-brand p {
             font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 12px;
+            max-width: 280px;
+        }
+
+        .footer h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer ul a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .footer ul a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 13px;
             color: var(--text-muted);
-            text-align: center;
         }
 
-        .footer .copy strong {
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .footer .copy .heart {
-            color: #ef4444;
-            display: inline-block;
-            animation: heartBeat 1.5s ease-in-out infinite;
-        }
-
-        @keyframes heartBeat {
-            0%,
-            100% {
-                transform: scale(1);
+        /* ─────────── Responsive ─────────── */
+        @media (max-width: 960px) {
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
             }
-            50% {
-                transform: scale(1.2);
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
             }
         }
 
-        /* ─────────── Animations ─────────── */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .fade-up.delay-1 {
-            transition-delay: 0.08s;
-        }
-        .fade-up.delay-2 {
-            transition-delay: 0.16s;
-        }
-        .fade-up.delay-3 {
-            transition-delay: 0.24s;
-        }
-        .fade-up.delay-4 {
-            transition-delay: 0.32s;
-        }
-        .fade-up.delay-5 {
-            transition-delay: 0.40s;
-        }
-
-        /* ─────────── Dot pattern ─────────── */
-        .dot-pattern {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: radial-gradient(rgba(37, 99, 235, 0.04) 1px, transparent 1px);
-            background-size: 24px 24px;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* ═══════════════════════════════════════════ */
-        /* ─────────── RESPONSIVE BREAKPOINTS ─────────── */
-        /* ═══════════════════════════════════════════ */
-
-        /* ─── Large tablets & small laptops (≤ 1024px) ─── */
-        @media (max-width: 1024px) {
-            .hero .container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-                text-align: center;
-            }
-
-            .hero-content p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-actions {
-                justify-content: center;
-            }
-
-            .hero-stats {
-                justify-content: center;
-            }
-
-            .hero-grid {
-                max-width: 400px;
-                margin: 0 auto;
-            }
-
-            .floating-badge {
-                display: none;
-            }
-
-            .hero-content h1 .highlight::after {
-                display: none;
-            }
-
-            .tools-grid {
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-                gap: 24px;
-            }
-        }
-
-        /* ─── Tablets & large phones (≤ 820px) ─── */
-        @media (max-width: 820px) {
-            :root {
-                --container-padding: 20px;
-            }
-
-            .hero {
-                padding: calc(var(--nav-height) + 30px) 0 50px;
-                min-height: auto;
-            }
-
-            .hero-content h1 {
-                font-size: clamp(30px, 5vw, 42px);
-            }
-
-            .hero-stats {
-                gap: 30px;
-                margin-top: 32px;
-                padding-top: 28px;
-            }
-
-            .tools-grid {
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-                gap: 20px;
-            }
-
-            .tool-card {
-                padding: 28px 20px 22px;
-                min-height: 230px;
-            }
-
-            .tool-card h3 {
-                font-size: 18px;
-            }
-
-            .cta-box {
-                padding: 40px 32px;
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .cta-box .cta-text p {
-                max-width: 100%;
-            }
-
-            .cta-box .btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .features-grid {
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                gap: 24px;
-            }
-        }
-
-        /* ─── Mobile (≤ 768px) ─── */
         @media (max-width: 768px) {
-            :root {
-                --nav-height: 64px;
-                --container-padding: 16px;
-                --radius: 20px;
-                --radius-sm: 12px;
-            }
-
-            /* Nav */
-            .nav-overlay.active {
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 290px;
-                max-width: 80vw;
-                height: 100vh;
-                background: var(--surface);
-                flex-direction: column;
-                justify-content: center;
-                padding: 40px 32px;
-                gap: 20px;
-                box-shadow: var(--shadow-xl);
-                transition: var(--transition);
-                border-left: 1px solid var(--border-light);
-                z-index: 1000;
-                overflow-y: auto;
-            }
-
-            .nav-links.open {
-                right: 0;
-            }
-
-            .nav-links a {
-                font-size: 18px;
-                padding: 10px 0;
-                width: 100%;
-                text-align: center;
-            }
-
-            .nav-links a::after {
+            .nav-links,
+            .nav-actions {
                 display: none;
             }
-
-            .nav-cta {
-                margin-top: 8px;
-                width: 100% !important;
-                justify-content: center !important;
-            }
-
             .menu-toggle {
                 display: flex;
             }
-
-            .logo {
-                font-size: 17px;
-                gap: 8px;
+            .navbar.mobile-open .nav-links {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                padding: 20px 24px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow-md);
+                gap: 16px;
             }
-
-            .logo-icon {
-                width: 36px;
-                height: 36px;
-                font-size: 16px;
-                border-radius: 12px;
-            }
-
-            /* Hero */
-            .hero {
-                padding: calc(var(--nav-height) + 24px) 0 40px;
-            }
-
-            .hero-content h1 {
-                font-size: clamp(26px, 7vw, 34px);
-            }
-
-            .hero-content p {
-                font-size: 15px;
-                margin-bottom: 26px;
-            }
-
-            .hero-content .badge {
-                font-size: 11px;
-                padding: 4px 14px 4px 10px;
-                white-space: normal;
-            }
-
-            .hero-actions {
-                gap: 12px;
-            }
-
-            .hero-actions .btn {
-                padding: 12px 24px;
-                font-size: 14px;
-                min-height: 48px;
-                flex: 1 1 auto;
-                min-width: 140px;
-            }
-
-            .hero-stats {
-                gap: 24px;
-                margin-top: 28px;
-                padding-top: 24px;
-            }
-
-            .hero-stats .stat h3 {
-                font-size: 22px;
-            }
-
-            .hero-stats .stat p {
-                font-size: 12px;
-            }
-
-            .hero-grid {
-                gap: 12px;
-                max-width: 340px;
-            }
-
-            .hero-grid .grid-item {
-                padding: 18px 14px;
-                border-radius: var(--radius-sm);
-            }
-
-            .hero-grid .grid-item .icon {
-                font-size: 28px;
-                margin-bottom: 4px;
-            }
-
-            .hero-grid .grid-item .label {
-                font-size: 11px;
-            }
-
-            .hero-grid .grid-item .tool-tag {
-                font-size: 8px;
-                padding: 1px 10px;
-                margin-top: 4px;
-            }
-
-            .hero-grid .grid-item:nth-child(1),
-            .hero-grid .grid-item:nth-child(4) {
-                transform: translateY(0);
-            }
-
-            .hero-grid .grid-item:nth-child(1):hover,
-            .hero-grid .grid-item:nth-child(4):hover {
-                transform: translateY(-6px) scale(1.02);
-            }
-
-            .orb-1,
-            .orb-2,
-            .orb-3 {
-                display: none;
-            }
-
-            /* Tools */
-            .tools-section {
-                padding: 50px 0 60px;
-            }
-
-            .tools-header {
-                margin-bottom: 32px;
-            }
-
-            .tools-grid {
+            .stats-strip {
                 grid-template-columns: 1fr 1fr;
-                gap: 16px;
             }
-
-            .tool-card {
-                padding: 22px 16px 18px;
-                min-height: 200px;
-                border-radius: var(--radius-sm);
+            .features-grid,
+            .pricing-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
             }
-
-            .tool-card .card-icon {
-                width: 48px;
-                height: 48px;
-                font-size: 22px;
-                border-radius: 14px;
-                margin-bottom: 14px;
+            .tools-controls {
+                flex-direction: column;
+                align-items: stretch;
             }
-
-            .tool-card h3 {
-                font-size: 16px;
-                margin-bottom: 6px;
-            }
-
-            .tool-card p {
-                font-size: 13px;
-                margin-bottom: 12px;
-                line-height: 1.5;
-            }
-
-            .tool-card .card-footer {
-                padding-top: 12px;
-            }
-
-            .tool-card .card-footer .tag {
-                font-size: 10px;
-            }
-
-            .tool-card .card-footer .arrow {
-                font-size: 15px;
-            }
-
-            .tool-card .coming-badge {
-                font-size: 8px;
-                padding: 2px 10px;
-                top: 12px;
-                right: 12px;
-            }
-
-            .section-label {
-                font-size: 11px;
-                padding: 4px 14px 4px 10px;
-                white-space: normal;
-            }
-
-            .section-title {
-                font-size: clamp(22px, 5vw, 28px);
-            }
-
-            .section-desc {
-                font-size: 14px;
-            }
-
-            /* Features */
-            .features-section {
-                padding: 40px 0 50px;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 16px;
-                margin-top: 32px;
-            }
-
-            .feature-item {
-                padding: 18px 12px;
-            }
-
-            .feature-item .fi-icon {
-                width: 52px;
-                height: 52px;
-                font-size: 28px;
-            }
-
-            .feature-item h4 {
-                font-size: 15px;
-            }
-
-            .feature-item p {
-                font-size: 13px;
-            }
-
-            /* CTA */
-            .cta-banner {
-                padding: 40px 0 50px;
-            }
-
-            .cta-box {
-                padding: 32px 20px;
-                border-radius: var(--radius-sm);
-            }
-
-            .cta-box .cta-text h2 {
-                font-size: 22px;
-            }
-
-            .cta-box .cta-text p {
-                font-size: 14px;
-            }
-
-            .cta-box .btn {
-                padding: 14px 28px;
-                font-size: 15px;
-                min-height: 52px;
-            }
-
-            /* Footer */
-            .footer {
-                padding: 28px 0 22px;
-            }
-
-            .footer .copy {
-                font-size: 13px;
-            }
-        }
-
-        /* ─── Small phones (≤ 480px) ─── */
-        @media (max-width: 480px) {
-            :root {
-                --container-padding: 14px;
-                --nav-height: 58px;
-            }
-
-            .hero {
-                padding: calc(var(--nav-height) + 20px) 0 30px;
-            }
-
-            .hero-content h1 {
-                font-size: clamp(22px, 6.5vw, 28px);
-            }
-
-            .hero-content p {
-                font-size: 14px;
-                margin-bottom: 20px;
-            }
-
-            .hero-actions .btn {
-                padding: 10px 18px;
-                font-size: 13px;
-                min-height: 44px;
-                min-width: 120px;
-                gap: 6px;
-            }
-
-            .hero-stats {
-                gap: 16px;
-                margin-top: 20px;
-                padding-top: 18px;
-            }
-
-            .hero-stats .stat h3 {
-                font-size: 18px;
-            }
-
-            .hero-stats .stat p {
-                font-size: 11px;
-            }
-
-            .hero-grid {
-                gap: 10px;
+            .search-box {
                 max-width: 100%;
-            }
-
-            .hero-grid .grid-item {
-                padding: 14px 10px;
-            }
-
-            .hero-grid .grid-item .icon {
-                font-size: 24px;
-            }
-
-            .hero-grid .grid-item .label {
-                font-size: 10px;
-            }
-
-            .hero-grid .grid-item .tool-tag {
-                font-size: 7px;
-                padding: 1px 8px;
-            }
-
-            .tools-grid {
-                grid-template-columns: 1fr;
-                max-width: 380px;
-                margin: 0 auto;
-                gap: 14px;
-            }
-
-            .tool-card {
-                padding: 20px 16px 16px;
-                min-height: 180px;
-            }
-
-            .tool-card .card-icon {
-                width: 44px;
-                height: 44px;
-                font-size: 20px;
-                border-radius: 12px;
-                margin-bottom: 12px;
-            }
-
-            .tool-card h3 {
-                font-size: 15px;
-            }
-
-            .tool-card p {
-                font-size: 12px;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-            }
-
-            .feature-item {
-                padding: 14px 10px;
-            }
-
-            .feature-item .fi-icon {
-                width: 44px;
-                height: 44px;
-                font-size: 22px;
-            }
-
-            .feature-item h4 {
-                font-size: 14px;
-            }
-
-            .feature-item p {
-                font-size: 12px;
-            }
-
-            .cta-box {
-                padding: 24px 16px;
-                border-radius: var(--radius-sm);
-            }
-
-            .cta-box .cta-text h2 {
-                font-size: 19px;
-            }
-
-            .cta-box .cta-text p {
-                font-size: 13px;
-            }
-
-            .cta-box .btn {
-                padding: 12px 20px;
-                font-size: 14px;
-                min-height: 46px;
-            }
-
-            .section-title {
-                font-size: clamp(20px, 4.5vw, 24px);
-            }
-
-            .section-desc {
-                font-size: 13px;
-            }
-
-            .section-label {
-                font-size: 10px;
-                padding: 3px 12px 3px 8px;
-            }
-
-            .btn {
-                padding: 10px 20px;
-                font-size: 13px;
-                min-height: 44px;
-                gap: 6px;
-            }
-
-            .logo {
-                font-size: 15px;
-                gap: 6px;
-            }
-
-            .logo-icon {
-                width: 32px;
-                height: 32px;
-                font-size: 14px;
-                border-radius: 10px;
-            }
-
-            .footer .copy {
-                font-size: 12px;
-            }
-
-            .nav-links {
-                width: 260px;
-                padding: 30px 24px;
-                gap: 16px;
-            }
-
-            .nav-links a {
-                font-size: 16px;
-                padding: 8px 0;
-            }
-        }
-
-        /* ─── Very small phones (≤ 360px) ─── */
-        @media (max-width: 360px) {
-            :root {
-                --container-padding: 10px;
-            }
-
-            .hero-content h1 {
-                font-size: 20px;
-            }
-
-            .hero-content p {
-                font-size: 13px;
-            }
-
-            .hero-actions .btn {
-                font-size: 12px;
-                padding: 8px 14px;
-                min-height: 38px;
-                min-width: 100px;
-            }
-
-            .hero-grid .grid-item {
-                padding: 10px 8px;
-            }
-
-            .hero-grid .grid-item .icon {
-                font-size: 20px;
-            }
-
-            .hero-grid .grid-item .label {
-                font-size: 9px;
-            }
-
-            .tools-grid {
-                gap: 10px;
-            }
-
-            .tool-card {
-                padding: 16px 12px 14px;
-                min-height: 160px;
-            }
-
-            .tool-card .card-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 17px;
-                margin-bottom: 10px;
-            }
-
-            .tool-card h3 {
-                font-size: 14px;
-            }
-
-            .tool-card p {
-                font-size: 11px;
-                margin-bottom: 8px;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-            }
-
-            .feature-item {
-                padding: 12px 8px;
-            }
-
-            .feature-item .fi-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 18px;
-            }
-
-            .section-title {
-                font-size: 18px;
-            }
-        }
-
-        /* ─── Landscape phones ─── */
-        @media (max-height: 500px) and (orientation: landscape) {
-            .hero {
-                min-height: auto;
-                padding: calc(var(--nav-height) + 20px) 0 30px;
-            }
-
-            .hero .container {
-                gap: 24px;
-            }
-
-            .hero-content h1 {
-                font-size: clamp(24px, 4vw, 32px);
-            }
-
-            .hero-content p {
-                font-size: 14px;
-                margin-bottom: 16px;
-            }
-
-            .hero-stats {
-                margin-top: 16px;
-                padding-top: 16px;
-                gap: 20px;
-            }
-
-            .hero-grid {
-                max-width: 300px;
-                gap: 10px;
-            }
-
-            .hero-grid .grid-item {
-                padding: 12px 10px;
-            }
-
-            .hero-grid .grid-item .icon {
-                font-size: 22px;
-            }
-
-            .tools-grid {
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                gap: 14px;
-            }
-
-            .tool-card {
-                padding: 18px 14px 14px;
-                min-height: 160px;
-            }
-
-            .tool-card .card-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 18px;
-                margin-bottom: 10px;
-            }
-
-            .tool-card h3 {
-                font-size: 15px;
-            }
-
-            .tool-card p {
-                font-size: 12px;
-            }
-        }
-
-        /* ─── Print styles ─── */
-        @media print {
-            .navbar,
-            .hero-actions,
-            .btn,
-            .menu-toggle,
-            .nav-overlay,
-            .floating-badge,
-            .orb,
-            .dot-pattern {
-                display: none !important;
-            }
-
-            .hero {
-                min-height: auto;
-                padding: 40px 0;
-                background: #fff !important;
-            }
-
-            .hero .container {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .tool-card {
-                break-inside: avoid;
-                box-shadow: none !important;
-                border: 1px solid #ddd;
-            }
-
-            .tools-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .cta-box {
-                background: #f5f5f5 !important;
-                color: #333 !important;
-                padding: 20px !important;
-            }
-
-            .cta-box .cta-text h2 {
-                color: #333 !important;
-            }
-
-            .cta-box .cta-text p {
-                color: #666 !important;
-            }
-
-            .cta-box .btn {
-                background: #2563eb !important;
-                color: #fff !important;
-            }
-
-            .cta-box .btn i {
-                color: #fff !important;
-            }
-
-            .footer {
-                border-top: 1px solid #ddd;
             }
         }
     </style>
 </head>
-
 <body>
 
-    <!-- ═══════════════ NAVBAR ═══════════════ -->
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <!-- ─────────── Navigation ─────────── -->
+    <header class="navbar" id="navbar">
         <div class="container">
-            <a href="index.html" class="logo" aria-label="Advance-PDF Tools home">
-                <span class="logo-icon"><i class="fas fa-wand-magic-sparkles"></i></span>
-                Advance-PDF<span>Tool's</span>
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+                ToolKit Pro
             </a>
 
-            <!-- Mobile overlay -->
-            <div class="nav-overlay" id="navOverlay"></div>
-
-            <ul class="nav-links" id="navLinks" role="menubar">
-                <li role="none"><a href="#tools" role="menuitem">Tools</a></li>
-                <li role="none"><a href="#features" role="menuitem">Features</a></li>
-                <li role="none"><a href="#cta" class="nav-cta" role="menuitem">Get Started</a></li>
+            <ul class="nav-links">
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#features">Why Us</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-actions">
+                <a href="#pricing" class="btn btn-secondary">Log in</a>
+                <a href="#pricing" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
             </button>
         </div>
-    </nav>
+    </header>
 
-    <!-- ═══════════════ HERO ═══════════════ -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="dot-pattern" aria-hidden="true"></div>
-        <div class="orb orb-1" aria-hidden="true"></div>
-        <div class="orb orb-2" aria-hidden="true"></div>
-        <div class="orb orb-3" aria-hidden="true"></div>
-
+    <!-- ─────────── Hero ─────────── -->
+    <section class="hero">
         <div class="container">
-            <div class="hero-content">
-                <div class="badge">
-                    <i class="fas fa-bolt" aria-hidden="true"></i> 100% free · no sign‑up
-                </div>
-                <h1 id="hero-title">
-                    Image &amp; PDF Tools<br />
-                    <span class="highlight">made effortless</span>
-                </h1>
-                <p>
-                    Resize images, add watermarks, create PDFs, rotate pages — all in one
-                    beautiful, privacy-first suite. Everything runs locally in your browser.
-                </p>
-                <div class="hero-actions">
-                    <a href="#tools" class="btn btn-primary btn-glow">
-                        <i class="fas fa-rocket" aria-hidden="true"></i> Explore Tools
-                    </a>
-                    <a href="#features" class="btn btn-secondary">
-                        <i class="fas fa-play-circle" aria-hidden="true"></i> Learn More
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <h3>14 <span class="accent">+</span></h3>
-                        <p>powerful tools</p>
-                    </div>
-                    <div class="stat">
-                        <h3>100 <span class="accent">%</span></h3>
-                        <p>client‑side processing</p>
-                    </div>
-                    <div class="stat">
-                        <h3>∞</h3>
-                        <p>expandable suite</p>
-                    </div>
-                </div>
+            <div class="hero-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                100% Private Browser Processing
+            </div>
+            <h1>Every Image & PDF Tool You Need, <span>In One Clean Workspace</span></h1>
+            <p>Compress, convert, merge, resize, and edit documents in seconds. Built for creators, teams, and e-commerce sellers who value speed and privacy.</p>
+
+            <div class="hero-cta-group">
+                <a href="#tools" class="btn btn-primary btn-lg">
+                    Explore Tools <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#pricing" class="btn btn-secondary btn-lg">
+                    View Pricing
+                </a>
             </div>
 
-            <div class="hero-visual">
-                <div class="hero-grid">
-                    <a href="01 image resizer.html" class="grid-item" aria-label="Image Resizer tool">
-                        <span class="icon" aria-hidden="true">🖼️</span>
-                        <div class="label">Image Resizer</div>
-                        <span class="tool-tag">popular</span>
-                    </a>
-                    <a href="02 Image Water-mark Tool.html" class="grid-item" aria-label="Watermark tool">
-                        <span class="icon" aria-hidden="true">🌊</span>
-                        <div class="label">Watermark</div>
-                        <span class="tool-tag">pro</span>
-                    </a>
-                    <a href="03 PDF maker.html" class="grid-item" aria-label="PDF Maker tool">
-                        <span class="icon" aria-hidden="true">📄</span>
-                        <div class="label">PDF Maker</div>
-                        <span class="tool-tag">new</span>
-                    </a>
-                    <a href="04 PDF rotator.html" class="grid-item" aria-label="PDF Rotator tool">
-                        <span class="icon" aria-hidden="true">🔄</span>
-                        <div class="label">PDF Rotator</div>
-                        <span class="tool-tag">popular</span>
-                    </a>
-                </div>
+            <div class="hero-note">
+                <span><i class="fa-solid fa-check-circle"></i> No credit card required</span>
+                <span><i class="fa-solid fa-check-circle"></i> Files never leave your device</span>
+                <span><i class="fa-solid fa-check-circle"></i> Instant batch processing</span>
+            </div>
 
-                <div class="floating-badge top-right" aria-hidden="true">
-                    <i class="fas fa-shield-alt"></i>
-                    <span>Privacy first</span>
+            <div class="stats-strip">
+                <div class="stat-item">
+                    <h3>12+</h3>
+                    <p>Essential Tools</p>
                 </div>
-                <div class="floating-badge bottom-left" aria-hidden="true">
-                    <i class="fas fa-infinity"></i>
-                    <span>Unlimited use</span>
+                <div class="stat-item">
+                    <h3>50K+</h3>
+                    <p>Monthly Users</p>
+                </div>
+                <div class="stat-item">
+                    <h3>&lt; 2s</h3>
+                    <p>Average Process Time</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Client-Side Privacy</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══════════════ TOOLS ═══════════════ -->
-    <section class="tools-section" id="tools" aria-labelledby="tools-title">
+    <!-- ─────────── Tools Explorer ─────────── -->
+    <section class="section" id="tools">
         <div class="container">
-            <div class="tools-header text-center">
-                <div class="section-label mx-auto">
-                    <i class="fas fa-tools" aria-hidden="true"></i> Tool Suite
-                </div>
-                <h2 class="section-title" id="tools-title">
-                    Everything you need, <span class="gradient-text">right here</span>
-                </h2>
-                <p class="section-desc mx-auto">
-                    Fourteen tools to handle your image and PDF workflows. More coming soon.
-                </p>
+            <div class="section-header">
+                <span class="section-kicker">All-in-One Suite</span>
+                <h2>Pick a tool and get it done</h2>
+                <p>Zero clutter, zero ads. Clean utilities designed to save you hours every week.</p>
             </div>
 
-            <div class="tools-grid">
+            <div class="tools-controls">
+                <div class="filter-tabs" role="tablist">
+                    <button class="filter-tab active" data-filter="all">All Tools</button>
+                    <button class="filter-tab" data-filter="image">Image</button>
+                    <button class="filter-tab" data-filter="pdf">PDF</button>
+                </div>
 
-                <!-- Tool 1: Image Resizer -->
-                <a href="01 image resizer.html" class="tool-card fade-up" aria-label="Image Resizer tool">
-                    <div class="card-icon orange">
-                        <i class="fas fa-arrows-left-right-to-line" aria-hidden="true"></i>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="toolSearch" placeholder="Search tools (e.g. compress, merge)..." />
+                </div>
+            </div>
+
+            <div class="tools-grid" id="toolsGrid">
+                <!-- Image Tools -->
+                <a href="#" class="tool-card" data-category="image">
+                    <div class="tool-top">
+                        <div class="tool-icon icon-indigo"><i class="fa-solid fa-compress"></i></div>
+                        <span class="tool-badge">Free</span>
                     </div>
-                    <h3>Image Resizer</h3>
-                    <p>Resize images to exact dimensions, scale proportionally, or fit within a canvas — with live preview.</p>
-                    <div class="card-footer">
-                        <span class="tag">🖼️ Image</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
+                    <h3>Image Compressor</h3>
+                    <p>Shrink PNG, JPG, and WebP file sizes by up to 80% without losing visible sharpness.</p>
+                    <span class="tool-link">Open Tool <i class="fa-solid fa-arrow-right"></i></span>
                 </a>
 
-                <!-- Tool 2: Image Watermark -->
-                <a href="02 Image Water-mark Tool.html" class="tool-card fade-up delay-1" aria-label="Watermark Image tool">
-                    <div class="card-icon">
-                        <i class="fas fa-water" aria-hidden="true"></i>
+                <a href="#" class="tool-card" data-category="image">
+                    <div class="tool-top">
+                        <div class="tool-icon icon-sky"><i class="fa-solid fa-crop-simple"></i></div>
+                        <span class="tool-badge">Free</span>
                     </div>
-                    <h3>Watermark Image</h3>
-                    <p>Add full‑screen or corner watermarks with adjustable opacity and position. Perfect for branding.</p>
-                    <div class="card-footer">
-                        <span class="tag">🌊 Image</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
+                    <h3>Image Resizer & Cropper</h3>
+                    <p>Resize single or bulk photos to exact pixel dimensions for Amazon, social media, or web.</p>
+                    <span class="tool-link">Open Tool <i class="fa-solid fa-arrow-right"></i></span>
                 </a>
 
-                <!-- Tool 3: PDF Maker -->
-                <a href="03 PDF maker.html" class="tool-card fade-up delay-2" aria-label="PDF Maker tool">
-                    <div class="card-icon green">
-                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                <a href="#" class="tool-card" data-category="image">
+                    <div class="tool-top">
+                        <div class="tool-icon icon-violet"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <span class="tool-badge pro">Pro</span>
                     </div>
-                    <h3>PDF Maker</h3>
-                    <p>Combine multiple images into a single PDF with custom page size, orientation, and margins.</p>
-                    <div class="card-footer">
-                        <span class="tag">📄 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
+                    <h3>Background Remover</h3>
+                    <p>Instantly isolate products or portraits on a clean transparent or pure white background.</p>
+                    <span class="tool-link">Open Tool <i class="fa-solid fa-arrow-right"></i></span>
                 </a>
 
-                <!-- Tool 4: PDF Rotator -->
-                <a href="04 PDF rotator.html" class="tool-card fade-up delay-3" aria-label="PDF Rotator tool">
-                    <div class="card-icon purple">
-                        <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                <a href="#" class="tool-card" data-category="image">
+                    <div class="tool-top">
+                        <div class="tool-icon icon-emerald"><i class="fa-solid fa-repeat"></i></div>
+                        <span class="tool-badge">Free</span>
                     </div>
-                    <h3>Rotator PDF</h3>
-                    <p>Rotate individual pages or entire documents with a live preview. Save with one click.</p>
-                    <div class="card-footer">
-                        <span class="tag">🔄 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
+                    <h3>Format Converter</h3>
+                    <p>Convert smoothly between JPG, PNG, WebP, and AVIF in one click with quality control.</p>
+                    <span class="tool-link">Open Tool <i class="fa-solid fa-arrow-right"></i></span>
                 </a>
 
-                <!-- Tool 5: PDF Compressor -->
-                <a href="05 PDF Compressor .html" class="tool-card fade-up delay-4" aria-label="PDF Compressor tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-compress" aria-hidden="true"></i>
-                    </div>
-                    <h3>Compressor PDF</h3>
-                    <p>Reduce PDF file size without losing quality. Optimize your documents for sharing and storage.</p>
-                    <div class="card-footer">
-                        <span class="tag">📦 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
-                </a>
-
-                <!-- Tool 6: Crop PDF -->
-                <a href="06 PDF Crop.html" class="tool-card fade-up delay-4" aria-label="Crop PDF tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-crop-alt" aria-hidden="true"></i>
-                    </div>
-                    <h3>Crop PDF</h3>
-                    <p>Visually crop PDF pages to remove unwanted margins or white space. Select any area and crop with precision.</p>
-                    <div class="card-footer">
-                        <span class="tag">✂️ PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
-                </a>
-
-                <!-- Tool 7: Merge PDF -->
-                <a href="07 Merge PDF.html" class="tool-card fade-up delay-4" aria-label="Merge PDF tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-layer-group" aria-hidden="true"></i>
+                <!-- PDF Tools -->
+                <a href="#" class="tool-card" data-category="pdf">
+                    <div class="tool-top">
+                        <div class="tool-icon icon-rose"><i class="fa-solid fa-file-pdf"></i></div>
+                        <span class="tool-badge">Free</span>
                     </div>
                     <h3>Merge PDF</h3>
-                    <p>Combine multiple PDF files into a single document. Reorder files, select page ranges, and merge with ease.</p>
-                    <div class="card-footer">
-                        <span class="tag">📄 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
+                    <p>Combine multiple invoices, reports, or contracts into a single ordered PDF file.</p>
+                    <span class="tool-link">Open Tool <i class="fa-solid fa-arrow-right"></i></span>
                 </a>
 
-                <!-- Tool 8: Split PDF -->
-                <a href="08 Split PDF.html" class="tool-card fade-up delay-4" aria-label="Split PDF tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-code-branch" aria-hidden="true"></i>
+                <a href="#" class="tool-card" data-category="pdf">
+                    <div class="tool-top">
+                        <div class="tool-icon icon-amber"><i class="fa-solid fa-scissors"></i></div>
+                        <span class="tool-badge">Free</span>
                     </div>
                     <h3>Split PDF</h3>
-                    <p>Split a PDF into multiple files. Extract individual pages, select page ranges, or split by even/odd pages.</p>
-                    <div class="card-footer">
-                        <span class="tag">📄 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
+                    <p>Extract specific pages or divide large PDF documents into separate clean files.</p>
+                    <span class="tool-link">Open Tool <i class="fa-solid fa-arrow-right"></i></span>
                 </a>
 
-                <!-- Tool 9: PDF Organizer -->
-                <a href="09 PDF Organizer.html" class="tool-card fade-up delay-4" aria-label="PDF Organizer tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-object-group" aria-hidden="true"></i>
+                <a href="#" class="tool-card" data-category="pdf">
+                    <div class="tool-top">
+                        <div class="tool-icon icon-indigo"><i class="fa-solid fa-file-zipper"></i></div>
+                        <span class="tool-badge pro">Pro</span>
                     </div>
-                    <h3>PDF Organizer</h3>
-                    <p>Reorder, rotate, merge and organize PDF pages with live preview. Drag‑and‑drop to arrange, then download your final document.</p>
-                    <div class="card-footer">
-                        <span class="tag">📄 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
+                    <h3>Compress PDF</h3>
+                    <p>Reduce heavy PDF sizes for fast email attachments and portal uploads while keeping text crisp.</p>
+                    <span class="tool-link">Open Tool <i class="fa-solid fa-arrow-right"></i></span>
                 </a>
 
-                <!-- Tool 10: PDF Number -->
-                <a href="10 Page Number.html" class="tool-card fade-up delay-4" aria-label="PDF Number tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-list-ol" aria-hidden="true"></i>
+                <a href="#" class="tool-card" data-category="pdf">
+                    <div class="tool-top">
+                        <div class="tool-icon icon-emerald"><i class="fa-solid fa-images"></i></div>
+                        <span class="tool-badge">Free</span>
                     </div>
-                    <h3>PDF Number</h3>
-                    <p>Add page numbers to your PDFs. Choose position, typography and format. Live preview, 100% private and offline.</p>
-                    <div class="card-footer">
-                        <span class="tag">📄 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
+                    <h3>Image to PDF</h3>
+                    <p>Turn receipts, product sheets, or scanned photos into print-ready A4 PDF documents.</p>
+                    <span class="tool-link">Open Tool <i class="fa-solid fa-arrow-right"></i></span>
                 </a>
-
-                <!-- Tool 11: JPG to PDF -->
-                <a href="11 JPG to PDF.html" class="tool-card fade-up delay-4" aria-label="JPG to PDF tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-file-image" aria-hidden="true"></i>
-                    </div>
-                    <h3>JPG to PDF</h3>
-                    <p>Convert JPG, PNG, WEBP and other images to a clean PDF. Choose page size, orientation, scaling and margins – with live preview and batch support.</p>
-                    <div class="card-footer">
-                        <span class="tag">📄 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
-                </a>
-
-                <!-- Tool 12: PDF to JPG -->
-                <a href="12 PDF to JPG.html" class="tool-card fade-up delay-4" aria-label="PDF to JPG tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-file-image" aria-hidden="true"></i>
-                    </div>
-                    <h3>PDF to JPG</h3>
-                    <p>Extract PDF pages as high‑quality JPG or PNG images. Preview each page, adjust resolution and quality, then download single pages or a ZIP of all pages.</p>
-                    <div class="card-footer">
-                        <span class="tag">📄 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
-                </a>
-
-                <!-- Tool 13: OCR PDF -->
-                <a href="13 OCR PDF.html" class="tool-card fade-up delay-4" aria-label="OCR PDF tool">
-                    <div class="card-icon teal">
-                        <i class="fas fa-file-lines" aria-hidden="true"></i>
-                    </div>
-                    <h3>OCR PDF</h3>
-                    <p>Extract text from scanned PDFs using client‑side OCR. Choose language, process page by page, and download the recognized text as a .txt file.</p>
-                    <div class="card-footer">
-                        <span class="tag">🔍 PDF</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
-                </a>
-
-                <!-- Tool 14: Mirror Image Studio -->
-                <a href="14 Mirror Studio.html" class="tool-card fade-up delay-5" aria-label="Mirror Image Studio tool">
-                    <div class="card-icon purple">
-                        <i class="fas fa-arrows-left-right-to-line" aria-hidden="true"></i>
-                    </div>
-                    <h3>Mirror Image Studio</h3>
-                    <p>Flip images horizontally or vertically, preview the result instantly, and download your mirrored image with ease.</p>
-                    <div class="card-footer">
-                        <span class="tag">🪞 Image</span>
-                        <span class="arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
-                </a>
-
-                <!-- Tool 15: Coming Soon -->
-                <a href="#" class="tool-card fade-up delay-5" style="opacity:0.75; cursor:default;" aria-label="More tools coming soon">
-                    <div class="card-icon" style="background:#f1f5f9; color:#94a3b8;">
-                        <i class="fas fa-plus" aria-hidden="true"></i>
-                    </div>
-                    <h3>More tools</h3>
-                    <p>We're building new tools every week. Stay tuned for image converters, PDF mergers, and more.</p>
-                    <div class="card-footer">
-                        <span class="tag">🚀 Coming soon</span>
-                        <span class="arrow" style="color:#94a3b8;"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
-                    <span class="coming-badge coming-soon">soon</span>
-                </a>
-
             </div>
         </div>
     </section>
 
-    <!-- ═══════════════ FEATURES ═══════════════ -->
-    <section class="features-section" id="features" aria-labelledby="features-title">
+    <!-- ─────────── Features / Why Us ─────────── -->
+    <section class="section features-section" id="features">
         <div class="container">
-            <div class="text-center">
-                <div class="section-label mx-auto">
-                    <i class="fas fa-star" aria-hidden="true"></i> Why Tool Kit
-                </div>
-                <h2 class="section-title" id="features-title">
-                    Built for <span class="gradient-text">speed &amp; privacy</span>
-                </h2>
-                <p class="section-desc mx-auto">
-                    Everything runs in your browser. No uploads, no servers, no tracking.
-                </p>
+            <div class="section-header">
+                <span class="section-kicker">Built for Reliability</span>
+                <h2>Why professionals switch to ToolKit Pro</h2>
+                <p>No waiting in server queues, no privacy risks, and no confusing menus.</p>
             </div>
 
             <div class="features-grid">
-                <div class="feature-item fade-up">
-                    <span class="fi-icon"><i class="fas fa-laptop" aria-hidden="true"></i></span>
-                    <h4>100% Local</h4>
-                    <p>Your files never leave your device. Zero uploads, zero worries.</p>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+                    <h3>Zero-Upload Privacy</h3>
+                    <p>Your sensitive invoices, client files, and product images stay right on your device. Nothing is stored on external servers.</p>
                 </div>
-                <div class="feature-item fade-up delay-1">
-                    <span class="fi-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
-                    <h4>Blazing Fast</h4>
-                    <p>No server round‑trips. Processing happens instantly in your browser.</p>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Lightning Fast Speed</h3>
+                    <p>Powered by modern browser processing so files convert and compress instantly—even without an active high-speed upload.</p>
                 </div>
-                <div class="feature-item fade-up delay-2">
-                    <span class="fi-icon"><i class="fas fa-infinity" aria-hidden="true"></i></span>
-                    <h4>Unlimited Use</h4>
-                    <p>No caps, no watermarks, no hidden limits. Use as much as you need.</p>
-                </div>
-                <div class="feature-item fade-up delay-3">
-                    <span class="fi-icon"><i class="fas fa-expand" aria-hidden="true"></i></span>
-                    <h4>Always Expanding</h4>
-                    <p>New tools added regularly. The suite grows with your needs.</p>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Batch Workflow Ready</h3>
+                    <p>Drop dozens of images or PDFs at once, apply your settings, and download everything neatly packaged as a single ZIP.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══════════════ CTA BANNER ═══════════════ -->
-    <section class="cta-banner" id="cta" aria-labelledby="cta-title">
+    <!-- ─────────── Pricing ─────────── -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">Simple Pricing</span>
+                <h2>Start free, upgrade when you scale</h2>
+                <p>Transparent plans in ₹ with no hidden charges or surprise renewals.</p>
+
+                <div class="billing-toggle">
+                    <span>Monthly</span>
+                    <div class="switch" id="billingSwitch" role="switch" aria-checked="false"></div>
+                    <span>Yearly <span class="save-pill">Save 20%</span></span>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Free -->
+                <div class="price-card">
+                    <h3>Starter</h3>
+                    <p class="price-desc">For everyday quick edits and personal tasks.</p>
+                    <div class="price-amount">₹0 <span>/mo</span></div>
+                    <p class="price-note">Free forever</p>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> Access to 6 core Image & PDF tools</li>
+                        <li><i class="fa-solid fa-check"></i> Up to 5 files per batch</li>
+                        <li><i class="fa-solid fa-check"></i> Max file size: 10 MB</li>
+                        <li><i class="fa-solid fa-check"></i> 100% private local processing</li>
+                    </ul>
+                    <a href="#tools" class="btn btn-secondary" style="width: 100%;">Start Free</a>
+                </div>
+
+                <!-- Pro -->
+                <div class="price-card featured">
+                    <span class="popular-badge">Most Popular</span>
+                    <h3>Pro</h3>
+                    <p class="price-desc">For freelancers, sellers, and power users.</p>
+                    <div class="price-amount" data-monthly="299" data-yearly="239">₹299 <span>/mo</span></div>
+                    <p class="price-note" id="proNote">Billed monthly. Cancel anytime.</p>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> All 12+ tools including AI BG Remover</li>
+                        <li><i class="fa-solid fa-check"></i> Unlimited batch processing</li>
+                        <li><i class="fa-solid fa-check"></i> Max file size: 100 MB</li>
+                        <li><i class="fa-solid fa-check"></i> Custom watermark & resize presets</li>
+                        <li><i class="fa-solid fa-check"></i> Priority email support</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Upgrade to Pro</a>
+                </div>
+
+                <!-- Team -->
+                <div class="price-card">
+                    <h3>Business</h3>
+                    <p class="price-desc">For agencies and growing e-commerce teams.</p>
+                    <div class="price-amount" data-monthly="799" data-yearly="639">₹799 <span>/mo</span></div>
+                    <p class="price-note" id="teamNote">Up to 5 team seats included.</p>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> Everything in Pro</li>
+                        <li><i class="fa-solid fa-check"></i> Shared team presets & folders</li>
+                        <li><i class="fa-solid fa-check"></i> API & automation access</li>
+                        <li><i class="fa-solid fa-check"></i> GST-ready monthly invoicing</li>
+                        <li><i class="fa-solid fa-check"></i> Dedicated support manager</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────────── FAQ ─────────── -->
+    <section class="section" id="faq" style="padding-top: 20px;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">FAQ</span>
+                <h2>Common questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Are my uploaded files safe and private?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Core tools run directly inside your browser so your images and PDFs are processed locally on your device without being uploaded to third-party storage servers.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I cancel my Pro subscription anytime?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. You can cancel in one click from your account settings, and you will keep Pro access until the end of your current billing period.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Do you provide GST invoices for business plans?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, both Pro and Business plans support GST billing details so you can claim input tax credit on your business expenses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────────── Final CTA ─────────── -->
+    <section class="section" style="padding-top: 10px;">
         <div class="container">
             <div class="cta-box">
-                <div class="cta-text">
-                    <h2 id="cta-title">Ready to boost your workflow?</h2>
-                    <p>Try any tool — no sign‑up, no limits, no uploads. Everything stays on your machine.</p>
-                </div>
-                <a href="#tools" class="btn"><i class="fas fa-rocket" aria-hidden="true"></i> Explore Tools</a>
+                <h2>Ready to speed up your workflow?</h2>
+                <p>Join thousands of users editing images and PDFs faster with a clean, distraction-free toolkit.</p>
+                <a href="#pricing" class="btn btn-light btn-lg">
+                    Get Started Free <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- ═══════════════ FOOTER ═══════════════ -->
-    <footer class="footer" role="contentinfo">
+    <!-- ─────────── Footer ─────────── -->
+    <footer class="footer">
         <div class="container">
-            <p class="copy">© 2025 <strong>Advance‑PDF Tool's</strong>. Made with <span class="heart" aria-hidden="true">❤️</span> for creators who value privacy.</p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        ToolKit Pro
+                    </a>
+                    <p>Simple, fast, and private Image & PDF tools built for modern teams and creators.</p>
+                </div>
+
+                <div>
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#tools">All Tools</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#features">Security</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#faq">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Status</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 ToolKit Pro. All rights reserved.</span>
+                <span>Made with precision for productivity.</span>
+            </div>
         </div>
     </footer>
 
-    <!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+    <!-- ─────────── Interactive Scripts ─────────── -->
     <script>
-        (function() {
-            'use strict';
+        // Mobile menu toggle
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('mobile-open');
+        });
 
-            // ─── DOM refs ───
-            const navbar = document.getElementById('navbar');
-            const menuToggle = document.getElementById('menuToggle');
-            const navLinks = document.getElementById('navLinks');
-            const navOverlay = document.getElementById('navOverlay');
-            const fadeElements = document.querySelectorAll('.fade-up');
+        // Tool Category Filter + Live Search
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const toolCards = document.querySelectorAll('.tool-card');
+        const searchInput = document.getElementById('toolSearch');
+        let currentFilter = 'all';
 
-            // ─── Navbar scroll effect ───
-            let lastScroll = 0;
-            const scrollThreshold = 40;
+        function applyFilters() {
+            const query = searchInput.value.toLowerCase().trim();
+            toolCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const text = card.innerText.toLowerCase();
+                const matchesCategory = currentFilter === 'all' || category === currentFilter;
+                const matchesSearch = text.includes(query);
+                card.style.display = (matchesCategory && matchesSearch) ? 'flex' : 'none';
+            });
+        }
 
-            function handleScroll() {
-                const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                filterTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentFilter = tab.getAttribute('data-filter');
+                applyFilters();
+            });
+        });
 
-                if (currentScroll > scrollThreshold) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
+        searchInput.addEventListener('input', applyFilters);
 
-                lastScroll = currentScroll;
-            }
+        // Pricing Monthly / Yearly Toggle
+        const billingSwitch = document.getElementById('billingSwitch');
+        const priceAmounts = document.querySelectorAll('.price-amount[data-monthly]');
+        const proNote = document.getElementById('proNote');
+        let isAnnual = false;
 
-            // Throttled scroll listener
-            let ticking = false;
-            window.addEventListener('scroll', function() {
-                if (!ticking) {
-                    window.requestAnimationFrame(function() {
-                        handleScroll();
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            }, { passive: true });
+        billingSwitch.addEventListener('click', () => {
+            isAnnual = !isAnnual;
+            billingSwitch.classList.toggle('annual', isAnnual);
+            billingSwitch.setAttribute('aria-checked', String(isAnnual));
 
-            // Initial check
-            handleScroll();
-
-            // ─── Mobile menu toggle ───
-            function toggleMenu(forceState) {
-                const isOpen = typeof forceState === 'boolean' ? forceState : navLinks.classList.contains('open');
-                const newState = typeof forceState === 'boolean' ? forceState : !isOpen;
-
-                navLinks.classList.toggle('open', newState);
-                menuToggle.classList.toggle('active', newState);
-                navOverlay.classList.toggle('active', newState);
-                menuToggle.setAttribute('aria-expanded', newState ? 'true' : 'false');
-                document.body.style.overflow = newState ? 'hidden' : '';
-            }
-
-            menuToggle.addEventListener('click', function(e) {
-                e.stopPropagation();
-                toggleMenu();
+            priceAmounts.forEach(el => {
+                const val = isAnnual ? el.getAttribute('data-yearly') : el.getAttribute('data-monthly');
+                el.innerHTML = `₹${val} <span>/mo</span>`;
             });
 
-            navOverlay.addEventListener('click', function() {
-                toggleMenu(false);
-            });
+            proNote.textContent = isAnnual
+                ? 'Billed annually (₹2,868/yr). Save ₹720.'
+                : 'Billed monthly. Cancel anytime.';
+        });
 
-            // Close menu on link click (mobile)
-            navLinks.querySelectorAll('a').forEach(function(link) {
-                link.addEventListener('click', function() {
-                    toggleMenu(false);
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const answer = item.querySelector('.faq-answer');
+                const isOpen = item.classList.contains('open');
+
+                document.querySelectorAll('.faq-item').forEach(other => {
+                    other.classList.remove('open');
+                    other.querySelector('.faq-answer').style.maxHeight = null;
                 });
-            });
 
-            // Close menu on Escape key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-                    toggleMenu(false);
+                if (!isOpen) {
+                    item.classList.add('open');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
                 }
             });
-
-            // ─── Scroll‑reveal animation ───
-            if ('IntersectionObserver' in window) {
-                const observerOptions = {
-                    threshold: 0.12,
-                    rootMargin: '0px 0px -20px 0px'
-                };
-
-                const observer = new IntersectionObserver(function(entries) {
-                    entries.forEach(function(entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, observerOptions);
-
-                fadeElements.forEach(function(el) {
-                    observer.observe(el);
-                });
-            } else {
-                // Fallback: show all elements immediately
-                fadeElements.forEach(function(el) {
-                    el.classList.add('visible');
-                });
-            }
-
-            // ─── Smooth scroll for anchor links ───
-            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-                anchor.addEventListener('click', function(e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-
-                    const target = document.querySelector(targetId);
-                    if (target) {
-                        e.preventDefault();
-                        const navHeight = navbar.offsetHeight || 72;
-                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset -
-                            navHeight - 12;
-
-                        window.scrollTo({
-                            top: targetPosition,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-
-            // ─── Handle resize for menu cleanup ───
-            let resizeTimer;
-            window.addEventListener('resize', function() {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(function() {
-                    if (window.innerWidth > 768 && navLinks.classList.contains('open')) {
-                        toggleMenu(false);
-                    }
-                }, 250);
-            }, { passive: true });
-
-            // ─── Keyboard navigation for menu toggle ───
-            menuToggle.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    toggleMenu();
-                }
-            });
-
-            console.log('🚀 Tool Kit loaded — responsive & ready.');
-        })();
+        });
     </script>
 </body>
 </html>
